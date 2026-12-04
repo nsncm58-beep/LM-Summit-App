@@ -772,13 +772,6 @@ const USERS = [{
   "t": [["Steel Green Manufacturing", "Outdoor Demo Area"], ["Atticus", "Suite 206"], ["Quali-Pro", "Suite 207"], ["Sipcam Agro USA", "Suite 208"], ["Ewing Outdoor Supply", "Suite 211"], ["PBI-Gordon", "Suite 302"], ["LM Meet the Editors", "Suite 304"]],
   "pw": "sand67"
 }, {
-  "n": "Homer Capotis",
-  "c": "Perf-A-Lawn",
-  "r": "lco",
-  "w": [],
-  "t": [],
-  "pw": "summer72"
-}, {
   "n": "Paul Hanhart",
   "c": "Prestonwood Landscape Services",
   "r": "lco",
@@ -911,13 +904,6 @@ const USERS = [{
   "w": [["Emerald Edge Lawns", "Suite 302"], ["Beach Landscaping / The Greenery", "Suite 302"], ["Greener Creations / Lush Lawns", "Suite 302"], ["Greensward Lawn Solutions / Hicks Lawn Care", "Suite 302"], ["Advanced Turf Pros", "Suite 302"], ["Amazing Grass", "Suite 302"], ["bioLawn / Madison Lawn & Landscape", "Suite 302"]],
   "t": [["Coastal Greenery / Barrett Landscaping and Turf Scouts", "Suite 302"], ["GrassLife USA", "Suite 302"], ["Hyde Park Landscape / Fairway Lawn & Tree Service", "Suite 302"], ["Keller’s Turf and Shrub Care", "Suite 302"], ["Local Lawn Pros / Prestonwood Landscape Services", "Suite 302"], ["Nature’s Corner", "Suite 302"], ["Turf Time Pest Control / 4-Evergone Lawn & Pest / Gold Coast Landscape Services", "Suite 302"]],
   "pw": "seed47"
-}, {
-  "n": "Sean Lehr",
-  "c": "PBI-Gordon",
-  "r": "partner",
-  "w": [["Emerald Edge Lawns", "Suite 302"], ["Beach Landscaping / The Greenery", "Suite 302"], ["Greener Creations / Lush Lawns", "Suite 302"], ["Greensward Lawn Solutions / Hicks Lawn Care", "Suite 302"], ["Advanced Turf Pros", "Suite 302"], ["Amazing Grass", "Suite 302"], ["bioLawn / Madison Lawn & Landscape", "Suite 302"]],
-  "t": [["Coastal Greenery / Barrett Landscaping and Turf Scouts", "Suite 302"], ["GrassLife USA", "Suite 302"], ["Hyde Park Landscape / Fairway Lawn & Tree Service", "Suite 302"], ["Keller’s Turf and Shrub Care", "Suite 302"], ["Local Lawn Pros / Prestonwood Landscape Services", "Suite 302"], ["Nature’s Corner", "Suite 302"], ["Turf Time Pest Control / 4-Evergone Lawn & Pest / Gold Coast Landscape Services", "Suite 302"]],
-  "pw": "cedar58"
 }, {
   "n": "Chris Butcher",
   "c": "Quali-Pro",
@@ -1278,10 +1264,6 @@ const REG_PREFILL = {
     "clubs": "rent",
     "hand": "R"
   },
-  "homer-capotis": {
-    "golf": true,
-    "clubs": "bring"
-  },
   "paul-hanhart": {
     "golf": false
   },
@@ -1445,7 +1427,7 @@ const MTIMES = ["8:00 AM", "8:30 AM", "9:00 AM", "9:30 AM", "10:00 AM", "10:30 A
 const BLUE = "#3E7D1F";
 const LBLUE = "#DDEFD1";
 const DBLUE = "#1E3D12";
-const APP_VERSION = "2026.12.03.1";
+const APP_VERSION = "2026.12.03.2";
 const HEADSHOTS = {
   "Caio Malufe": "caio-malufe.jpg",
   "Joshua Rupani": "joshua-rupani.jpg",
@@ -1477,7 +1459,6 @@ const HEADSHOTS = {
   "Dan Wegener": "dan-wegener.jpg",
   "Mike Wilkins": "mike-wilkins.jpg",
   "Rick Ramlow": "rick-ramlow.jpg",
-  "Homer Capotis": "homer-capotis.jpg",
   "Paul Hanhart": "paul-hanhart.jpg",
   "Mark McCoy": "mark-mccoy.jpg",
   "Eric Lewis": "eric-lewis.jpg",
@@ -2050,19 +2031,6 @@ const PROFILES = {
     "teams": "Ohio State",
     "music": "2Pac",
     "movie": "“The Grinch”"
-  },
-  "Homer Capotis": {
-    "title": "President",
-    "city": "Erie, Pa.",
-    "email": "homer.capotis@gmail.com",
-    "phone": "814-898-1333",
-    "years": 45,
-    "family": "Married with three adult children, two of whom work in the business",
-    "challenge": "Employees",
-    "goals": "Establish new markets while maintaining customer satisfaction",
-    "teams": "Cleveland Browns, Pittsburgh Pirates and Pittsburgh Penguins",
-    "music": "The Allman Brothers Band “At Fillmore East”",
-    "movie": "“The Godfather”"
   },
   "Paul Hanhart": {
     "title": "Director of Horticulture",
@@ -9932,7 +9900,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(
 // release triggers a fresh install + old caches get cleared.
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    const v = "2026.12.03.1";
+    const v = "2026.12.03.2";
     navigator.serviceWorker.register('sw.js?v=' + v, { scope: './' }).catch(() => {});
   });
 }
