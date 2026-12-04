@@ -1411,8 +1411,7 @@ const REG_PREFILL = {
   }
 };
 const PARTNER_HEADSHOTS = {};
-// Slot grid kept from the LP Gas Summit (22 minutes from 8:15 AM). Tuesday uses the first 9
-// (brochure window 8:00-11:30 AM), Wednesday all 12 (8:15 AM-12:30 PM). PLACEHOLDER: confirm.
+// Slot start times from the Dec. 3, 2026 schedules: seven 25-minute meetings each day, five minutes apart.
 const MTIMES = ["8:00 AM", "8:30 AM", "9:00 AM", "9:30 AM", "10:00 AM", "10:30 AM", "11:00 AM"];
 
 // LM Growth Summit greens: deep LM green for text, fills and active states, its darkest
@@ -1420,7 +1419,7 @@ const MTIMES = ["8:00 AM", "8:30 AM", "9:00 AM", "9:30 AM", "10:00 AM", "10:30 A
 const BLUE = "#3E7D1F";
 const LBLUE = "#DDEFD1";
 const DBLUE = "#1E3D12";
-const APP_VERSION = "2026.12.04.1";
+const APP_VERSION = "2026.12.04.2";
 const HEADSHOTS = {
   "Caio Malufe": "caio-malufe.jpg",
   "Joshua Rupani": "joshua-rupani.jpg",
@@ -2758,7 +2757,7 @@ const OVER = {
   textTransform: "uppercase"
 };
 const AP_MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
-const SLOT_MIN = 22;
+const SLOT_MIN = 25;
 const N = {
   card: {
     background: "var(--lm-card)",
@@ -3576,7 +3575,7 @@ function buildICS(user) {
       if (!p1) return;
       const start = new Date(dd[0], dd[1], dd[2], p1.h, p1.m);
       const p2 = parts[1] ? parseTime12(parts[1]) : null;
-      const end = p2 ? new Date(dd[0], dd[1], dd[2], p2.h, p2.m) : new Date(start.getTime() + (e.type === "meeting" ? 22 : 60) * 60000);
+      const end = p2 ? new Date(dd[0], dd[1], dd[2], p2.h, p2.m) : new Date(start.getTime() + (e.type === "meeting" ? 25 : 60) * 60000);
       events.push(["BEGIN:VEVENT", `UID:lm2026-${dayName}-${i}-${regKey(user.n)}@lmgrowthsummit.com`, "DTSTAMP:20261012T120000Z", `DTSTART;TZID=America/New_York:${fmt(start)}`, `DTEND;TZID=America/New_York:${fmt(end)}`, `SUMMARY:${esc(e.type === "meeting" ? "Meeting: " + e.e : e.e)} (LM Growth Summit)`, `LOCATION:${esc((e.l ? e.l + ", " : "") + "Reunion Resort, Orlando FL")}`, "END:VEVENT"].join("\r\n"));
     });
   });
@@ -7191,7 +7190,7 @@ const AppComponent = function App() {
       const autoOpen = (() => {
         for (const t of MTIMES) {
           const st = eventStartDate(day, t);
-          if (st && now >= st && now < new Date(st.getTime() + 22 * 60000)) return t;
+          if (st && now >= st && now < new Date(st.getTime() + 25 * 60000)) return t;
         }
         return "__none";
       })();
@@ -9888,7 +9887,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(
 // release triggers a fresh install + old caches get cleared.
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    const v = "2026.12.04.1";
+    const v = "2026.12.04.2";
     navigator.serviceWorker.register('sw.js?v=' + v, { scope: './' }).catch(() => {});
   });
 }
