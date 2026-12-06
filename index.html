@@ -1426,7 +1426,7 @@ const MTIMES = ["8:00 AM", "8:30 AM", "9:00 AM", "9:30 AM", "10:00 AM", "10:30 A
 const BLUE = "#3E7D1F";
 const LBLUE = "#DDEFD1";
 const DBLUE = "#1E3D12";
-const APP_VERSION = "2026.12.06.1";
+const APP_VERSION = "2026.12.06.2";
 const HEADSHOTS = {
   "Caio Malufe": "caio-malufe.jpg",
   "Joshua Rupani": "joshua-rupani.jpg",
@@ -1555,6 +1555,8 @@ const PARTNER_REPS = {
     "t": "Southeast Field Development",
     "e": "aestes@pbigordon.com",
     "p": "864-710-7904"
+  }, {
+    "n": "Sean Lehr"
   }],
   "Quali-Pro": [{
     "n": "Chris Butcher",
@@ -9894,7 +9896,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(
 // release triggers a fresh install + old caches get cleared.
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    const v = "2026.12.06.1";
+    const v = "2026.12.06.2";
     navigator.serviceWorker.register('sw.js?v=' + v, { scope: './' }).catch(() => {});
   });
 }
