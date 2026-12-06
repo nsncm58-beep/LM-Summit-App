@@ -898,6 +898,13 @@ const USERS = [{
   "t": [["Coastal Greenery / Barrett Landscaping and Turf Scouts", "Suite 302"], ["GrassLife USA", "Suite 302"], ["Hyde Park Landscape / Fairway Lawn & Tree Service", "Suite 302"], ["Keller’s Turf and Shrub Care", "Suite 302"], ["Local Lawn Pros / Prestonwood Landscape Services", "Suite 302"], ["Nature’s Corner", "Suite 302"], ["Turf Time Pest Control / 4-Evergone Lawn & Pest / Gold Coast Landscape Services", "Suite 302"]],
   "pw": "seed47"
 }, {
+  "n": "Sean Lehr",
+  "c": "PBI-Gordon",
+  "r": "partner",
+  "w": [["Emerald Edge Lawns", "Suite 302"], ["Beach Landscaping / The Greenery", "Suite 302"], ["Greener Creations / Lush Lawns", "Suite 302"], ["Greensward Lawn Solutions / Hicks Lawn Care", "Suite 302"], ["Advanced Turf Pros", "Suite 302"], ["Amazing Grass", "Suite 302"], ["bioLawn / Madison Lawn & Landscape", "Suite 302"]],
+  "t": [["Coastal Greenery / Barrett Landscaping and Turf Scouts", "Suite 302"], ["GrassLife USA", "Suite 302"], ["Hyde Park Landscape / Fairway Lawn & Tree Service", "Suite 302"], ["Keller’s Turf and Shrub Care", "Suite 302"], ["Local Lawn Pros / Prestonwood Landscape Services", "Suite 302"], ["Nature’s Corner", "Suite 302"], ["Turf Time Pest Control / 4-Evergone Lawn & Pest / Gold Coast Landscape Services", "Suite 302"]],
+  "pw": "cedar58"
+}, {
   "n": "Chris Butcher",
   "c": "Quali-Pro",
   "r": "partner",
@@ -1419,7 +1426,7 @@ const MTIMES = ["8:00 AM", "8:30 AM", "9:00 AM", "9:30 AM", "10:00 AM", "10:30 A
 const BLUE = "#3E7D1F";
 const LBLUE = "#DDEFD1";
 const DBLUE = "#1E3D12";
-const APP_VERSION = "2026.12.04.2";
+const APP_VERSION = "2026.12.06.1";
 const HEADSHOTS = {
   "Caio Malufe": "caio-malufe.jpg",
   "Joshua Rupani": "joshua-rupani.jpg",
@@ -9887,7 +9894,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(
 // release triggers a fresh install + old caches get cleared.
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    const v = "2026.12.04.2";
+    const v = "2026.12.06.1";
     navigator.serviceWorker.register('sw.js?v=' + v, { scope: './' }).catch(() => {});
   });
 }
