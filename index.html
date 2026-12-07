@@ -821,6 +821,13 @@ const USERS = [{
   "t": [["Local Lawn Pros / Prestonwood Landscape Services", "Suite 206"], ["Nature’s Corner", "Suite 206"], ["Turf Time Pest Control / 4-Evergone Lawn & Pest / Gold Coast Landscape Services", "Suite 206"], ["Emerald Edge Lawns", "Suite 206"], ["Beach Landscaping / The Greenery", "Suite 206"], ["Greener Creations / Lush Lawns", "Suite 206"], ["Greensward Lawn Solutions / Hicks Lawn Care", "Suite 206"]],
   "pw": "maple98"
 }, {
+  "n": "Paul Fox",
+  "c": "Atticus",
+  "r": "partner",
+  "w": [["Advanced Turf Pros", "Suite 206"], ["Amazing Grass", "Suite 206"], ["bioLawn / Madison Lawn & Landscape", "Suite 206"], ["Coastal Greenery / Barrett Landscaping and Turf Scouts", "Suite 206"], ["GrassLife USA", "Suite 206"], ["Hyde Park Landscape / Fairway Lawn & Tree Service", "Suite 206"], ["Keller’s Turf and Shrub Care", "Suite 206"]],
+  "t": [["Local Lawn Pros / Prestonwood Landscape Services", "Suite 206"], ["Nature’s Corner", "Suite 206"], ["Turf Time Pest Control / 4-Evergone Lawn & Pest / Gold Coast Landscape Services", "Suite 206"], ["Emerald Edge Lawns", "Suite 206"], ["Beach Landscaping / The Greenery", "Suite 206"], ["Greener Creations / Lush Lawns", "Suite 206"], ["Greensward Lawn Solutions / Hicks Lawn Care", "Suite 206"]],
+  "pw": "oak82"
+}, {
   "n": "Jeremy King",
   "c": "Ewing Outdoor Supply",
   "r": "partner",
@@ -1426,7 +1433,7 @@ const MTIMES = ["8:00 AM", "8:30 AM", "9:00 AM", "9:30 AM", "10:00 AM", "10:30 A
 const BLUE = "#3E7D1F";
 const LBLUE = "#DDEFD1";
 const DBLUE = "#1E3D12";
-const APP_VERSION = "2026.12.07.2";
+const APP_VERSION = "2026.12.07.3";
 const HEADSHOTS = {
   "Caio Malufe": "caio-malufe.jpg",
   "Joshua Rupani": "joshua-rupani.jpg",
@@ -1495,6 +1502,11 @@ const PARTNER_REPS = {
     "t": "Director, Western Region",
     "e": "michael.sorensen@atticusllc.com",
     "p": "360-984-8872"
+  }, {
+    "n": "Paul Fox",
+    "t": "Senior Director, Turf and Horticulture",
+    "e": "paul.fox@atticusllc.com",
+    "p": "727-423-9280"
   }],
   "Ewing Outdoor Supply": [{
     "n": "Kevin Lewis",
@@ -9896,7 +9908,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(
 // release triggers a fresh install + old caches get cleared.
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    const v = "2026.12.07.2";
+    const v = "2026.12.07.3";
     navigator.serviceWorker.register('sw.js?v=' + v, { scope: './' }).catch(() => {});
   });
 }
