@@ -1433,7 +1433,7 @@ const MTIMES = ["8:00 AM", "8:30 AM", "9:00 AM", "9:30 AM", "10:00 AM", "10:30 A
 const BLUE = "#3E7D1F";
 const LBLUE = "#DDEFD1";
 const DBLUE = "#1E3D12";
-const APP_VERSION = "2026.12.07.7";
+const APP_VERSION = "2026.12.07.8";
 const HEADSHOTS = {
   "Caio Malufe": "caio-malufe.jpg",
   "Joshua Rupani": "joshua-rupani.jpg",
@@ -3949,6 +3949,43 @@ const AppComponent = function App() {
       return false;
     }
   });
+
+  // Reconnect to the live database whenever the app comes back to the screen. A phone that slept
+  // or changed networks can keep a dead connection for a minute or more, and until it notices,
+  // every live screen (photos, check-in, sign-ups, announcements) sits on "Loading". Forcing a
+  // fresh connection on return makes those screens load right away.
+  useEffect(() => {
+    let hiddenAt = 0,
+      last = 0;
+    const kick = force => {
+      try {
+        const now = Date.now();
+        if (now - last < 4000) return;
+        if (!force && (!hiddenAt || now - hiddenAt < 15000)) return;
+        last = now;
+        hiddenAt = 0;
+        const db = window.firebase && window.firebase.database && window.firebase.database();
+        if (db && typeof db.goOffline === "function" && typeof db.goOnline === "function") {
+          db.goOffline();
+          db.goOnline();
+        }
+      } catch (e) {}
+    };
+    const onVis = () => {
+      if (document.visibilityState === "hidden") {
+        hiddenAt = Date.now();
+      } else {
+        kick(false);
+      }
+    };
+    const onOnline = () => kick(true);
+    document.addEventListener("visibilitychange", onVis);
+    window.addEventListener("online", onOnline);
+    return () => {
+      document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener("online", onOnline);
+    };
+  }, []);
 
   // App sign-up tracking for the staff report (Info > App Sign-ups): each signed-in device records
   // itself under shared/lm-appuse/{person}/{device}. Nothing personal: time, installed or not,
@@ -10259,7 +10296,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(
 // release triggers a fresh install + old caches get cleared.
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    const v = "2026.12.07.7";
+    const v = "2026.12.07.8";
     navigator.serviceWorker.register('sw.js?v=' + v, { scope: './' }).catch(() => {});
   });
 }
