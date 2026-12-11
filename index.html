@@ -1433,7 +1433,7 @@ const MTIMES = ["8:00 AM", "8:30 AM", "9:00 AM", "9:30 AM", "10:00 AM", "10:30 A
 const BLUE = "#3E7D1F";
 const LBLUE = "#DDEFD1";
 const DBLUE = "#1E3D12";
-const APP_VERSION = "2026.12.07.8";
+const APP_VERSION = "2026.12.11.1";
 const HEADSHOTS = {
   "Caio Malufe": "caio-malufe.jpg",
   "Joshua Rupani": "joshua-rupani.jpg",
@@ -2480,7 +2480,9 @@ function showLocalNotification(title, opts) {
 // screen instead ("see you soon" before, thank-you after); staff get a button into the full app.
 // Nothing to switch by hand: load the next Summit's EVENT_DATES and data and the window moves with it.
 const OFF_DAYS_BEFORE = 7;
-const OFF_DAYS_AFTER = 7;
+// 38 (not 7) for the 2026 show: Nate asked on Dec. 11, 2026 to keep the full app open about another month.
+// Closed screens start Jan. 17, 2027. Set back to 7 before the 2027 data is loaded.
+const OFF_DAYS_AFTER = 38;
 function summitPhase(now) {
   const d = Object.values(EVENT_DATES),
     f = d[0],
@@ -10296,7 +10298,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(
 // release triggers a fresh install + old caches get cleared.
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    const v = "2026.12.07.8";
+    const v = "2026.12.11.1";
     navigator.serviceWorker.register('sw.js?v=' + v, { scope: './' }).catch(() => {});
   });
 }
