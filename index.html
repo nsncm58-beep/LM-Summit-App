@@ -1433,7 +1433,7 @@ const MTIMES = ["8:00 AM", "8:30 AM", "9:00 AM", "9:30 AM", "10:00 AM", "10:30 A
 const BLUE = "#3E7D1F";
 const LBLUE = "#DDEFD1";
 const DBLUE = "#1E3D12";
-const APP_VERSION = "2026.12.11.1";
+const APP_VERSION = "2026.12.11.2";
 const HEADSHOTS = {
   "Caio Malufe": "caio-malufe.jpg",
   "Joshua Rupani": "joshua-rupani.jpg",
@@ -2483,6 +2483,11 @@ const OFF_DAYS_BEFORE = 7;
 // 38 (not 7) for the 2026 show: Nate asked on Dec. 11, 2026 to keep the full app open about another month.
 // Closed screens start Jan. 17, 2027. Set back to 7 before the 2027 data is loaded.
 const OFF_DAYS_AFTER = 38;
+// One-time, full-screen "Keep your meeting notes" guide for attendees and partners (Nate, 2026-12-11).
+// It shows the first time the app is opened after NOTES_TIP_FROM (Wed Dec. 9, 2026 noon, after the last LM meeting),
+// then never again on that device. Add ?tip=1 to the address to see it again while testing.
+const NOTES_TIP_FROM = new Date(2026, 11, 9, 12, 0).getTime();
+const NOTES_TIP_KEY = "lm-notes-tip-2026";
 function summitPhase(now) {
   const d = Object.values(EVENT_DATES),
     f = d[0],
@@ -4760,6 +4765,37 @@ const AppComponent = function App() {
   };
 
   // UI state for the 2026-11-10 refresh (declared before the signed-out return so hook order never changes).
+  const [notesTip, setNotesTip] = useState(false);
+  const notesTipForce = (() => {
+    try {
+      return /[?&]tip=1/.test(window.location.search);
+    } catch (e) {
+      return false;
+    }
+  })();
+  useEffect(() => {
+    if (!user || user.r === "staff") return;
+    if (notesTipForce) {
+      if (!window.__notesTipShown) {
+        window.__notesTipShown = true;
+        setNotesTip(true);
+      }
+      return;
+    }
+    if (Date.now() < NOTES_TIP_FROM) return;
+    let seen = false;
+    try {
+      seen = localStorage.getItem(NOTES_TIP_KEY) === "1";
+    } catch (e) {}
+    if (!seen) setNotesTip(true);
+  }, [user, now]);
+  const closeNotesTip = go => {
+    try {
+      localStorage.setItem(NOTES_TIP_KEY, "1");
+    } catch (e) {}
+    setNotesTip(false);
+    if (go) goTab(4);
+  };
   const [meetingSheet, setMeetingSheet] = useState(null); // one-on-one shown in the bottom sheet
   const [notesFilter, setNotesFilter] = useState("all"); // Notes tab: all | todo | flag
   const [backTo, setBackTo] = useState(null); // {tab,detail,at}: where a page's back link returns to
@@ -6632,7 +6668,243 @@ const AppComponent = function App() {
     }
   }, /*#__PURE__*/React.createElement(Send, {
     size: 14
-  }), composeTo ? "Send Private" : "Send")))), meetingSheet && (() => {
+  }), composeTo ? "Send Private" : "Send")))), notesTip && (() => {
+    const total = myMeetings.length,
+      done = myMeetings.filter(m => (notes[m.key] || {}).text).length;
+    const ring = {
+      outline: "3px solid #F0531C",
+      outlineOffset: 3,
+      boxShadow: "0 0 0 8px rgba(240,83,28,0.18)"
+    };
+    const num = n => /*#__PURE__*/React.createElement("div", {
+      style: {
+        width: 28,
+        height: 28,
+        borderRadius: 14,
+        background: BLUE,
+        color: "#fff",
+        fontSize: 14.5,
+        fontWeight: 800,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        flexShrink: 0
+      }
+    }, n);
+    const pic = {
+      background: C.page,
+      border: `1px solid ${C.line}`,
+      borderRadius: 14,
+      padding: "12px 10px",
+      marginTop: 10
+    };
+    return /*#__PURE__*/React.createElement("div", {
+      style: {
+        position: "fixed",
+        inset: 0,
+        zIndex: 1200,
+        background: C.card,
+        color: C.text,
+        overflowY: "auto",
+        WebkitOverflowScrolling: "touch"
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        background: `linear-gradient(160deg,${DBLUE},${BLUE})`,
+        color: "#fff",
+        padding: "calc(env(safe-area-inset-top, 0px) + 26px) 22px 22px"
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        display: "flex",
+        alignItems: "center",
+        gap: 8,
+        fontSize: 11.5,
+        fontWeight: 700,
+        letterSpacing: "0.1em",
+        textTransform: "uppercase",
+        opacity: 0.85
+      }
+    }, /*#__PURE__*/React.createElement(StickyNote, {
+      size: 15
+    }), "Before you go"), /*#__PURE__*/React.createElement("div", {
+      style: {
+        fontSize: 27,
+        fontWeight: 900,
+        lineHeight: 1.15,
+        marginTop: 8
+      }
+    }, "Keep your meeting notes"), /*#__PURE__*/React.createElement("div", {
+      style: {
+        fontSize: 15.5,
+        lineHeight: 1.45,
+        marginTop: 8,
+        opacity: 0.92
+      }
+    }, "Your notes are saved only on this phone. Download a copy in two taps.")), /*#__PURE__*/React.createElement("div", {
+      style: {
+        padding: "20px 20px 8px",
+        maxWidth: 520,
+        margin: "0 auto"
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        display: "flex",
+        gap: 12,
+        alignItems: "flex-start"
+      }
+    }, num(1), /*#__PURE__*/React.createElement("div", {
+      style: {
+        flex: 1,
+        minWidth: 0
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        fontSize: 17,
+        fontWeight: 700,
+        lineHeight: 1.3
+      }
+    }, "Tap Notes at the bottom of the screen"), /*#__PURE__*/React.createElement("div", {
+      style: {
+        ...pic,
+        display: "flex",
+        gap: 4
+      }
+    }, [["Schedule", Calendar, false], ["Directory", Users, false], ["Notes", StickyNote, true], ["Info", Info, false]].map(([t, Icon, hot]) => /*#__PURE__*/React.createElement("div", {
+      key: t,
+      style: {
+        flex: 1,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 3,
+        padding: "8px 0 7px",
+        borderRadius: 16,
+        background: hot ? C.tint : "transparent",
+        color: hot ? C.tintText : C.muted,
+        ...(hot ? ring : {})
+      }
+    }, /*#__PURE__*/React.createElement(Icon, {
+      size: 20
+    }), /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontSize: 11.5,
+        fontWeight: hot ? 700 : 500
+      }
+    }, t)))))), /*#__PURE__*/React.createElement("div", {
+      style: {
+        display: "flex",
+        gap: 12,
+        alignItems: "flex-start",
+        marginTop: 22
+      }
+    }, num(2), /*#__PURE__*/React.createElement("div", {
+      style: {
+        flex: 1,
+        minWidth: 0
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        fontSize: 17,
+        fontWeight: 700,
+        lineHeight: 1.3
+      }
+    }, "Tap Download at the top of your notes"), /*#__PURE__*/React.createElement("div", {
+      style: {
+        ...pic,
+        display: "flex",
+        alignItems: "flex-end",
+        gap: 10,
+        padding: "14px 14px"
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        flex: 1,
+        minWidth: 0
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        ...OVER,
+        color: C.faint
+      }
+    }, "Notes taken"), /*#__PURE__*/React.createElement("div", {
+      style: {
+        fontSize: 26,
+        fontWeight: 900,
+        lineHeight: 1.1,
+        marginTop: 3
+      }
+    }, done, /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontSize: 15.5,
+        color: C.faint,
+        fontWeight: 700
+      }
+    }, " of ", total))), /*#__PURE__*/React.createElement("div", {
+      style: {
+        ...N.btnSoft,
+        padding: "10px 13px",
+        fontSize: 14,
+        cursor: "default",
+        ...ring
+      }
+    }, /*#__PURE__*/React.createElement(Download, {
+      size: 15
+    }), "Download")))), /*#__PURE__*/React.createElement("div", {
+      style: {
+        display: "flex",
+        gap: 12,
+        alignItems: "flex-start",
+        marginTop: 22
+      }
+    }, num(3), /*#__PURE__*/React.createElement("div", {
+      style: {
+        flex: 1,
+        minWidth: 0
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        fontSize: 17,
+        fontWeight: 700,
+        lineHeight: 1.3
+      }
+    }, "Save or share the file"), /*#__PURE__*/React.createElement("div", {
+      style: {
+        fontSize: 15,
+        color: C.muted,
+        lineHeight: 1.45,
+        marginTop: 4
+      }
+    }, "Your notes download as one spreadsheet file with each meeting, partner and note. Open it, email it to yourself or save it to your files.")))), /*#__PURE__*/React.createElement("div", {
+      style: {
+        padding: "16px 20px calc(env(safe-area-inset-bottom, 0px) + 24px)",
+        maxWidth: 520,
+        margin: "0 auto"
+      }
+    }, /*#__PURE__*/React.createElement("button", {
+      onClick: () => closeNotesTip(true),
+      style: {
+        ...N.btn,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 8,
+        padding: "16px"
+      }
+    }, /*#__PURE__*/React.createElement(StickyNote, {
+      size: 17
+    }), "Take me to my notes"), /*#__PURE__*/React.createElement("div", {
+      onClick: () => closeNotesTip(false),
+      style: {
+        textAlign: "center",
+        padding: "15px 8px 4px",
+        fontSize: 15.5,
+        fontWeight: 700,
+        color: C.muted,
+        cursor: "pointer"
+      }
+    }, "Not now")));
+  })(), meetingSheet && (() => {
     const m = meetingSheet;
     const n = notes[m.key] || {};
     const isPartnerCo = !!PARTNERS[m.name];
@@ -10298,7 +10570,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(
 // release triggers a fresh install + old caches get cleared.
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    const v = "2026.12.11.1";
+    const v = "2026.12.11.2";
     navigator.serviceWorker.register('sw.js?v=' + v, { scope: './' }).catch(() => {});
   });
 }
